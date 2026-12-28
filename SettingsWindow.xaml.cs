@@ -189,6 +189,7 @@ public partial class SettingsWindow : Window
         _settingsService.Save(_settings);
         ThemeService.ApplyAppTheme(_settings.AppTheme);
         ThemeService.ApplyWindowTitleBarTheme(this, _settings.AppTheme);
+        _onSettingsApplied();
         UpdateSpotifyStatusUi();
     }
 

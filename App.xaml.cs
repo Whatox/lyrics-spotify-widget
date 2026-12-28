@@ -19,6 +19,7 @@ public partial class App : System.Windows.Application
     private MainWindow? _widgetWindow;
     private SettingsWindow? _settingsWindow;
     private Forms.NotifyIcon? _trayIcon;
+    private Forms.ContextMenuStrip? _trayMenu;
     private Mutex? _singleInstanceMutex;
 
     protected override void OnStartup(StartupEventArgs e)
@@ -84,12 +85,19 @@ public partial class App : System.Windows.Application
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Выход", null, (_, _) => ShutdownApp());
 
-        menu.Opening += (_, _) => lockItem.Checked = _settings.LockPosition;
+        menu.Opening += (_, _) =>
+        {
+            lockItem.Checked = _settings.LockPosition;
+            ThemeService.ApplyTrayMenuTheme(menu, _settings.AppTheme);
+        };
+
+        _trayMenu = menu;
+        ThemeService.ApplyTrayMenuTheme(_trayMenu, _settings.AppTheme);
 
         _trayIcon = new Forms.NotifyIcon
         {
             Icon = LoadAppIcon(),
-            Text = "Lyrics Desktop Widget (нажмите для настроек)",
+            Text = "Lyrics Spotify Widget (нажмите для настроек)",
             Visible = true,
             ContextMenuStrip = menu
         };
@@ -165,7 +173,11 @@ public partial class App : System.Windows.Application
             _settings,
             _settingsService,
             _spotifyService,
-            () => _widgetWindow?.ApplySettings(),
+            () =>
+            {
+                _widgetWindow?.ApplySettings();
+                ThemeService.ApplyTrayMenuTheme(_trayMenu, _settings.AppTheme);
+            },
             () => _widgetWindow?.ForceRefreshLyrics(),
             () => _widgetWindow?.GetStatusSummary() ?? string.Empty);
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;

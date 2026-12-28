@@ -8,7 +8,9 @@
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <AssemblyName>LyricsDesktopWidget</AssemblyName>
+    <AssemblyName>LyricsSpotifyWidget</AssemblyName>
+    <Product>Lyrics Spotify Widget</Product>
+    <AssemblyTitle>Lyrics Spotify Widget</AssemblyTitle>
     <RootNamespace>LyricsDesktopWidget</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>

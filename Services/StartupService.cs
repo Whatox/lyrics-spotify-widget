@@ -5,14 +5,15 @@ namespace LyricsDesktopWidget.Services;
 public static class StartupService
 {
     private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-    private const string AppValueName = "LyricsDesktopWidget";
+    private const string AppValueName = "LyricsSpotifyWidget";
+    private const string LegacyValueName = "LyricsDesktopWidget";
 
     public static bool IsEnabled()
     {
         try
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKeyPath, writable: false);
-            var value = key?.GetValue(AppValueName) as string;
+            var value = key?.GetValue(AppValueName) as string ?? key?.GetValue(LegacyValueName) as string;
             return !string.IsNullOrWhiteSpace(value);
         }
         catch
@@ -30,6 +31,8 @@ public static class StartupService
             {
                 return;
             }
+
+            key.DeleteValue(LegacyValueName, throwOnMissingValue: false);
 
             if (enabled)
             {

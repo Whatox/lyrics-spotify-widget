@@ -22,6 +22,7 @@ public partial class MainWindow : Window
     private readonly DispatcherTimer _syncTimer;
     private readonly DispatcherTimer _typewriterTimer;
     private readonly CancellationTokenSource _cts = new();
+    private CancellationTokenSource? _lyricsFetchCts;
 
     private TrackInfo? _currentTrack;
     private LyricsResult? _currentLyrics;
@@ -82,6 +83,7 @@ public partial class MainWindow : Window
         };
         Closed += (_, _) =>
         {
+            _lyricsFetchCts?.Cancel();
             _cts.Cancel();
             _syncTimer.Stop();
             _typewriterTimer.Stop();
@@ -168,7 +170,7 @@ public partial class MainWindow : Window
         _activeLineIndex = -2;
         if (_currentTrack is not null)
         {
-            _ = LoadLyricsForTrackAsync(_currentTrack, _cts.Token);
+            StartLyricsFetch(_currentTrack);
         }
     }
 
@@ -256,8 +258,16 @@ public partial class MainWindow : Window
             _activeLineIndex = -2;
             _loadedLyricsTrackKey = track.CacheKey;
             StartTypewriter("...", 600);
-            _ = LoadLyricsForTrackAsync(track, _cts.Token);
+            StartLyricsFetch(track);
         }
+    }
+
+    private void StartLyricsFetch(TrackInfo track)
+    {
+        _lyricsFetchCts?.Cancel();
+        _lyricsFetchCts?.Dispose();
+        _lyricsFetchCts = CancellationTokenSource.CreateLinkedTokenSource(_cts.Token);
+        _ = LoadLyricsForTrackAsync(track, _lyricsFetchCts.Token);
     }
 
     private async Task LoadLyricsForTrackAsync(TrackInfo track, CancellationToken ct)
