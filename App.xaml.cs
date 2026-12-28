@@ -35,6 +35,7 @@ public partial class App : System.Windows.Application
         _settingsService = new SettingsService();
         _settings = _settingsService.Load();
         _settings.StartWithWindows = StartupService.IsEnabled();
+        ThemeService.ApplyAppTheme(_settings.AppTheme);
 
         _spotifyService = new SpotifyService(_http, _settingsService);
         _smtcService = new SmtcPlaybackService();

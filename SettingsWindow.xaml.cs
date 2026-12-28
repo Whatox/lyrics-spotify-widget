@@ -40,6 +40,7 @@ public partial class SettingsWindow : Window
         LoadFields();
         _isInitializing = false;
 
+        SourceInitialized += (_, _) => ThemeService.ApplyWindowTitleBarTheme(this, _settings.AppTheme);
         Closed += (_, _) => _authCts?.Cancel();
     }
 
@@ -68,6 +69,7 @@ public partial class SettingsWindow : Window
         StartupCheck.IsChecked = StartupService.IsEnabled();
 
         SelectComboByTag(AlignmentCombo, _settings.TextAlignment);
+        SelectComboByTag(AppThemeCombo, _settings.AppTheme);
 
         UpdateLabels();
         UpdateSpotifyStatusUi();
@@ -175,6 +177,20 @@ public partial class SettingsWindow : Window
     }
 
     private void ComboChanged(object sender, SelectionChangedEventArgs e) => ApplyAndSaveFromUi();
+
+    private void AppThemeCombo_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_isInitializing)
+        {
+            return;
+        }
+
+        _settings.AppTheme = (AppThemeCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "System";
+        _settingsService.Save(_settings);
+        ThemeService.ApplyAppTheme(_settings.AppTheme);
+        ThemeService.ApplyWindowTitleBarTheme(this, _settings.AppTheme);
+        UpdateSpotifyStatusUi();
+    }
 
     private void AnySettingChanged(object sender, RoutedEventArgs e) => ApplyAndSaveFromUi();
 

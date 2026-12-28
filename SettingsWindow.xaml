@@ -8,8 +8,8 @@
         MinWidth="460"
         MinHeight="520"
         WindowStartupLocation="CenterScreen"
-        Background="{StaticResource CleanSurfaceBrush}"
-        Foreground="{StaticResource CleanTextBrush}"
+        Background="{DynamicResource CleanSurfaceBrush}"
+        Foreground="{DynamicResource CleanTextBrush}"
         FontFamily="{StaticResource CleanBodyFont}"
         FontSize="14">
 
@@ -23,18 +23,18 @@
         <!-- Header -->
         <Border Grid.Row="0"
                 Padding="24,20,24,16"
-                BorderBrush="{StaticResource CleanBorderBrush}"
+                BorderBrush="{DynamicResource CleanBorderBrush}"
                 BorderThickness="0,0,0,1">
             <StackPanel>
                 <TextBlock Text="Настройки виджета"
                            FontFamily="{StaticResource CleanDisplayFont}"
                            FontSize="20"
                            FontWeight="SemiBold"
-                           Foreground="{StaticResource CleanTextBrush}" />
+                           Foreground="{DynamicResource CleanTextBrush}" />
                 <TextBlock x:Name="StatusSummaryText"
                            Margin="0,4,0,0"
                            FontSize="12"
-                           Foreground="{StaticResource CleanTextMutedBrush}"
+                           Foreground="{DynamicResource CleanTextMutedBrush}"
                            TextTrimming="CharacterEllipsis"
                            Text="Ожидание трека..." />
             </StackPanel>
@@ -50,8 +50,8 @@
                            FontWeight="SemiBold"
                            Margin="0,0,0,12" />
 
-                <Border Background="{StaticResource CleanSurfaceMutedBrush}"
-                        BorderBrush="{StaticResource CleanBorderBrush}"
+                <Border Background="{DynamicResource CleanSurfaceMutedBrush}"
+                        BorderBrush="{DynamicResource CleanBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="12"
                         Padding="16"
@@ -63,7 +63,7 @@
                                        Margin="0,4,0,12"
                                        FontSize="12"
                                        TextWrapping="Wrap"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="Не подключен (работает автоопределение через Windows)" />
                             <StackPanel Orientation="Horizontal">
                                 <Button x:Name="ConnectSpotifyButton"
@@ -79,12 +79,12 @@
                             </StackPanel>
                         </StackPanel>
 
-                        <TextBlock Text="Client ID" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,4,0,4" />
+                        <TextBlock Text="Client ID" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" Margin="0,4,0,4" />
                         <TextBox x:Name="ClientIdBox" Style="{StaticResource CleanTextBox}" Margin="0,0,0,12" />
 
                         <TextBlock Text="Redirect URI (добавьте в Spotify Developer Dashboard)"
                                    FontSize="12"
-                                   Foreground="{StaticResource CleanTextMutedBrush}"
+                                   Foreground="{DynamicResource CleanTextMutedBrush}"
                                    Margin="0,0,0,4" />
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
@@ -101,13 +101,13 @@
 
                         <TextBlock Text="Spotify sp_dc cookie (необязательно, для текстов напрямую из Spotify)"
                                    FontSize="12"
-                                   Foreground="{StaticResource CleanTextMutedBrush}"
+                                   Foreground="{DynamicResource CleanTextMutedBrush}"
                                    Margin="0,0,0,4" />
                         <TextBox x:Name="SpDcBox" Style="{StaticResource CleanTextBox}" Margin="0,0,0,8" />
 
                         <CheckBox x:Name="SmtcFallbackCheck"
                                   Margin="0,4,0,0"
-                                  Foreground="{StaticResource CleanTextBrush}"
+                                  Foreground="{DynamicResource CleanTextBrush}"
                                   Checked="AnySettingChanged"
                                   Unchecked="AnySettingChanged">
                             <TextBlock Text="Использовать Windows Media Session как резервный источник трека" TextWrapping="Wrap" />
@@ -122,8 +122,8 @@
                            FontWeight="SemiBold"
                            Margin="0,0,0,12" />
 
-                <Border Background="{StaticResource CleanSurfaceMutedBrush}"
-                        BorderBrush="{StaticResource CleanBorderBrush}"
+                <Border Background="{DynamicResource CleanSurfaceMutedBrush}"
+                        BorderBrush="{DynamicResource CleanBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="12"
                         Padding="16"
@@ -139,7 +139,7 @@
                             <TextBlock x:Name="OpacityValueText"
                                        Grid.Column="1"
                                        FontFamily="{StaticResource CleanMonoFont}"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="42%" />
                         </Grid>
                         <Slider x:Name="OpacitySlider"
@@ -152,8 +152,8 @@
 
                         <!-- Alignment -->
                         <StackPanel Margin="0,0,0,16">
-                            <TextBlock Text="Выравнивание текста" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,0,0,6" />
-                            <ComboBox x:Name="AlignmentCombo" Height="36" SelectionChanged="ComboChanged">
+                            <TextBlock Text="Выравнивание текста" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" Margin="0,0,0,6" />
+                            <ComboBox x:Name="AlignmentCombo" Style="{StaticResource CleanComboBox}" SelectionChanged="ComboChanged">
                                 <ComboBoxItem Content="По левому краю" Tag="Left" />
                                 <ComboBoxItem Content="По центру" Tag="Center" />
                                 <ComboBoxItem Content="По правому краю" Tag="Right" />
@@ -170,7 +170,7 @@
                             <TextBlock x:Name="RadiusValueText"
                                        Grid.Column="1"
                                        FontFamily="{StaticResource CleanMonoFont}"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="14 px" />
                         </Grid>
                         <Slider x:Name="RadiusSlider"
@@ -182,7 +182,7 @@
                                 ValueChanged="SliderChanged" />
 
                         <CheckBox x:Name="ShadowCheck"
-                                  Foreground="{StaticResource CleanTextBrush}"
+                                  Foreground="{DynamicResource CleanTextBrush}"
                                   Checked="AnySettingChanged"
                                   Unchecked="AnySettingChanged">
                             <TextBlock Text="Тень текста (помогает читать на пестрых обоях)" TextWrapping="Wrap" />
@@ -197,8 +197,8 @@
                            FontWeight="SemiBold"
                            Margin="0,0,0,12" />
 
-                <Border Background="{StaticResource CleanSurfaceMutedBrush}"
-                        BorderBrush="{StaticResource CleanBorderBrush}"
+                <Border Background="{DynamicResource CleanSurfaceMutedBrush}"
+                        BorderBrush="{DynamicResource CleanBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="12"
                         Padding="16"
@@ -214,7 +214,7 @@
                             <TextBlock x:Name="LyricSizeValueText"
                                        Grid.Column="1"
                                        FontFamily="{StaticResource CleanMonoFont}"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="26 px" />
                         </Grid>
                         <Slider x:Name="LyricSizeSlider"
@@ -235,7 +235,7 @@
                             <TextBlock x:Name="MetaSizeValueText"
                                        Grid.Column="1"
                                        FontFamily="{StaticResource CleanMonoFont}"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="13 px" />
                         </Grid>
                         <Slider x:Name="MetaSizeSlider"
@@ -249,7 +249,7 @@
                         <!-- Auto typing speed -->
                         <CheckBox x:Name="AutoTypingSpeedCheck"
                                   Margin="0,0,0,12"
-                                  Foreground="{StaticResource CleanTextBrush}"
+                                  Foreground="{DynamicResource CleanTextBrush}"
                                   Checked="AnySettingChanged"
                                   Unchecked="AnySettingChanged">
                             <TextBlock Text="Автоподстройка скорости печати под темп строки" TextWrapping="Wrap" />
@@ -265,7 +265,7 @@
                             <TextBlock x:Name="TypingSpeedValueText"
                                        Grid.Column="1"
                                        FontFamily="{StaticResource CleanMonoFont}"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="32 мс/буква" />
                         </Grid>
                         <Slider x:Name="TypingSpeedSlider"
@@ -289,7 +289,7 @@
                                        Margin="0,0,8,0"
                                        VerticalAlignment="Center"
                                        FontFamily="{StaticResource CleanMonoFont}"
-                                       Foreground="{StaticResource CleanTextMutedBrush}"
+                                       Foreground="{DynamicResource CleanTextMutedBrush}"
                                        Text="0 мс" />
                             <Button Grid.Column="2"
                                     Content="Сброс"
@@ -315,25 +315,25 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="Ширина окна (px)" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,0,0,4" />
+                                <TextBlock Text="Ширина окна (px)" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" Margin="0,0,0,4" />
                                 <TextBox x:Name="WidthBox" Style="{StaticResource CleanTextBox}" LostFocus="SizeBox_LostFocus" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Высота окна (px)" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,0,0,4" />
+                                <TextBlock Text="Высота окна (px)" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" Margin="0,0,0,4" />
                                 <TextBox x:Name="HeightBox" Style="{StaticResource CleanTextBox}" LostFocus="SizeBox_LostFocus" />
                             </StackPanel>
                         </Grid>
 
                         <CheckBox x:Name="ShowCursorCheck"
                                   Margin="0,0,0,8"
-                                  Foreground="{StaticResource CleanTextBrush}"
+                                  Foreground="{DynamicResource CleanTextBrush}"
                                   Checked="AnySettingChanged"
                                   Unchecked="AnySettingChanged">
                             <TextBlock Text="Показывать курсор при печати строки" TextWrapping="Wrap" />
                         </CheckBox>
 
                         <CheckBox x:Name="LockPositionCheck"
-                                  Foreground="{StaticResource CleanTextBrush}"
+                                  Foreground="{DynamicResource CleanTextBrush}"
                                   Checked="AnySettingChanged"
                                   Unchecked="AnySettingChanged">
                             <TextBlock Text="Закрепить позицию и размер виджета" TextWrapping="Wrap" />
@@ -348,30 +348,36 @@
                            FontWeight="SemiBold"
                            Margin="0,0,0,12" />
 
-                <Border Background="{StaticResource CleanSurfaceMutedBrush}"
-                        BorderBrush="{StaticResource CleanBorderBrush}"
+                <Border Background="{DynamicResource CleanSurfaceMutedBrush}"
+                        BorderBrush="{DynamicResource CleanBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="12"
                         Padding="16"
                         Margin="0,0,0,8">
                     <StackPanel>
+                        <TextBlock Text="Тема окна настроек" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" Margin="0,0,0,6" />
+                        <ComboBox x:Name="AppThemeCombo"
+                                  Style="{StaticResource CleanComboBox}"
+                                  Margin="0,0,0,14"
+                                  SelectionChanged="AppThemeCombo_SelectionChanged">
+                            <ComboBoxItem Content="Как в Windows" Tag="System" />
+                            <ComboBoxItem Content="Темная" Tag="Dark" />
+                            <ComboBoxItem Content="Светлая" Tag="Light" />
+                        </ComboBox>
+
                         <CheckBox x:Name="StartupCheck"
-                                  Content="Запускать вместе с Windows"
-                                  Foreground="{StaticResource CleanTextBrush}"
+                                  Foreground="{DynamicResource CleanTextBrush}"
                                   Checked="StartupCheck_Changed"
-                                  Unchecked="StartupCheck_Changed" />
-                        <TextBlock Margin="0,8,0,0"
-                                   FontSize="12"
-                                   Foreground="{StaticResource CleanTextMutedBrush}"
-                                   TextWrapping="Wrap"
-                                   Text="Источники текстов: Spotify (при наличии sp_dc), LRCLIB, NetEase, Lyrics.ovh." />
+                                  Unchecked="StartupCheck_Changed">
+                            <TextBlock Text="Запускать вместе с Windows" TextWrapping="Wrap" />
+                        </CheckBox>
                     </StackPanel>
                 </Border>
 
                 <!-- Links / Feedback -->
                 <Border Padding="4,12,4,4">
                     <StackPanel>
-                        <TextBlock FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" TextWrapping="Wrap">
+                        <TextBlock FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" TextWrapping="Wrap">
                             <Run Text="Если нашли баг или есть идея: " />
                             <Hyperlink NavigateUri="https://github.com/Whatox/lyrics-spotify-widget/issues"
                                        Foreground="{StaticResource CleanPrimaryBrush}"
@@ -379,7 +385,7 @@
                                 <Run Text="открыть Issues на GitHub" />
                             </Hyperlink>
                         </TextBlock>
-                        <TextBlock Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}">
+                        <TextBlock Margin="0,4,0,0" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}">
                             <Run Text="Автор: " />
                             <Hyperlink NavigateUri="https://github.com/Whatox/"
                                        Foreground="{StaticResource CleanPrimaryBrush}"
@@ -395,9 +401,9 @@
         <!-- Footer -->
         <Border Grid.Row="2"
                 Padding="24,14"
-                BorderBrush="{StaticResource CleanBorderBrush}"
+                BorderBrush="{DynamicResource CleanBorderBrush}"
                 BorderThickness="0,1,0,0"
-                Background="{StaticResource CleanSurfaceBrush}">
+                Background="{DynamicResource CleanSurfaceBrush}">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />

@@ -32,6 +32,7 @@ public sealed class AppSettings
     public bool LockPosition { get; set; } = false;
     public bool StartWithWindows { get; set; } = false;
     public bool UseSmtcFallback { get; set; } = true;
+    public string AppTheme { get; set; } = "System"; // "System", "Dark", "Light"
 
     [JsonIgnore]
     public bool IsSpotifyConnected => !string.IsNullOrWhiteSpace(SpotifyRefreshToken);
