@@ -249,7 +249,6 @@ public partial class SettingsWindow : Window
         }
         catch
         {
-            // Ignore clipboard lock errors.
         }
     }
 
@@ -281,7 +280,6 @@ public partial class SettingsWindow : Window
         }
         catch
         {
-            // Ignore browser launch errors.
         }
         e.Handled = true;
     }

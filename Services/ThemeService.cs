@@ -30,7 +30,6 @@ public static class ThemeService
         }
         catch
         {
-            // Default to dark if registry lookup fails.
         }
 
         return true;

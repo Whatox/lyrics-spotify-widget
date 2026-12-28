@@ -19,10 +19,10 @@ public static partial class LrcParser
         }
 
         return text
-            .Replace('\u2014', '-') // em dash —
-            .Replace('\u2013', '-') // en dash –
-            .Replace('\u2015', '-') // horizontal bar ―
-            .Replace('\u2212', '-'); // minus sign −
+            .Replace('\u2014', '-')
+            .Replace('\u2013', '-')
+            .Replace('\u2015', '-')
+            .Replace('\u2212', '-');
     }
 
     public static List<LyricLine> ParseLrc(string lrcContent)

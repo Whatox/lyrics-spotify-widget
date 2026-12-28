@@ -43,7 +43,6 @@ public sealed partial class LyricsService
         var primaryArtist = GetPrimaryArtist(track.Artist);
         var cleanTitle = CleanTrackTitle(track.Title);
 
-        // 1. Spotify direct lyrics (if user configured sp_dc cookie and TrackId is present)
         if (!string.IsNullOrWhiteSpace(track.TrackId) && !string.IsNullOrWhiteSpace(settings.SpotifySpDcCookie))
         {
             var spResult = await RunWithTimeoutAsync(
@@ -59,7 +58,6 @@ public sealed partial class LyricsService
 
         LyricsResult? plainFallback = null;
 
-        // 2. LRCLIB (fast exact lookup + scored search)
         var lrclib = await RunWithTimeoutAsync(
             token => TryLrclibAsync(primaryArtist, cleanTitle, track.DurationMs, token),
             4500,
@@ -74,7 +72,6 @@ public sealed partial class LyricsService
             plainFallback ??= lrclib;
         }
 
-        // 3. NetEase Cloud Music (synced LRC fallback with strict artist/title check)
         var netease = await RunWithTimeoutAsync(
             token => TryNetEaseAsync(primaryArtist, cleanTitle, track.DurationMs, token),
             3500,
@@ -89,7 +86,6 @@ public sealed partial class LyricsService
             plainFallback ??= netease;
         }
 
-        // 4. Lyrics.ovh (plain lyrics fallback)
         if (plainFallback is null)
         {
             plainFallback = await RunWithTimeoutAsync(
@@ -98,7 +94,6 @@ public sealed partial class LyricsService
                 ct);
         }
 
-        // Never cache null so transient timeouts can recover on replay or refresh.
         if (plainFallback is not null && plainFallback.Lines.Count > 0)
         {
             _cache[track.CacheKey] = plainFallback;
@@ -224,7 +219,6 @@ public sealed partial class LyricsService
     {
         var durationSec = durationMs > 0 ? durationMs / 1000 : 0;
 
-        // 1. Exact lookup without album_name (Spotify album names often differ from LRCLIB).
         if (!string.IsNullOrWhiteSpace(artist))
         {
             var exactUrl =
@@ -246,7 +240,6 @@ public sealed partial class LyricsService
             }
         }
 
-        // 2. Search fallback with artist/title/duration scoring.
         var query = string.IsNullOrWhiteSpace(artist) ? title : $"{artist} {title}";
         var searchUrl = $"https://lrclib.net/api/search?q={Uri.EscapeDataString(query)}";
         using var searchRes = await SendWithUaAsync(searchUrl, ct);

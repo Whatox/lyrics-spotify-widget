@@ -20,7 +20,6 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <!-- Header -->
         <Border Grid.Row="0"
                 Padding="24,20,24,16"
                 BorderBrush="{DynamicResource CleanBorderBrush}"
@@ -40,10 +39,8 @@
             </StackPanel>
         </Border>
 
-        <!-- Content -->
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="24,16">
             <StackPanel>
-                <!-- Spotify Section -->
                 <TextBlock Text="Spotify"
                            FontFamily="{StaticResource CleanDisplayFont}"
                            FontSize="16"
@@ -115,7 +112,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Appearance Section -->
                 <TextBlock Text="Внешний вид"
                            FontFamily="{StaticResource CleanDisplayFont}"
                            FontSize="16"
@@ -129,7 +125,6 @@
                         Padding="16"
                         Margin="0,0,0,24">
                     <StackPanel>
-                        <!-- Opacity -->
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -150,7 +145,6 @@
                                 Margin="0,0,0,16"
                                 ValueChanged="SliderChanged" />
 
-                        <!-- Alignment -->
                         <StackPanel Margin="0,0,0,16">
                             <TextBlock Text="Выравнивание текста" FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" Margin="0,0,0,6" />
                             <ComboBox x:Name="AlignmentCombo" Style="{StaticResource CleanComboBox}" SelectionChanged="ComboChanged">
@@ -160,7 +154,6 @@
                             </ComboBox>
                         </StackPanel>
 
-                        <!-- Corner radius -->
                         <Grid Margin="0,0,0,8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -190,7 +183,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Typography & Size Section -->
                 <TextBlock Text="Текст и размеры"
                            FontFamily="{StaticResource CleanDisplayFont}"
                            FontSize="16"
@@ -204,7 +196,6 @@
                         Padding="16"
                         Margin="0,0,0,24">
                     <StackPanel>
-                        <!-- Lyric font size -->
                         <Grid Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -225,7 +216,6 @@
                                 Margin="0,0,0,16"
                                 ValueChanged="SliderChanged" />
 
-                        <!-- Meta font size -->
                         <Grid Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -246,7 +236,6 @@
                                 Margin="0,0,0,16"
                                 ValueChanged="SliderChanged" />
 
-                        <!-- Auto typing speed -->
                         <CheckBox x:Name="AutoTypingSpeedCheck"
                                   Margin="0,0,0,12"
                                   Foreground="{DynamicResource CleanTextBrush}"
@@ -255,7 +244,6 @@
                             <TextBlock Text="Автоподстройка скорости печати под темп строки" TextWrapping="Wrap" />
                         </CheckBox>
 
-                        <!-- Manual typewriter speed -->
                         <Grid x:Name="ManualTypingPanel" Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -276,7 +264,6 @@
                                 Margin="0,0,0,16"
                                 ValueChanged="SliderChanged" />
 
-                        <!-- Sync offset -->
                         <Grid Margin="0,0,0,6">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -307,7 +294,6 @@
                                 Margin="0,0,0,16"
                                 ValueChanged="SliderChanged" />
 
-                        <!-- Width & Height -->
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -341,7 +327,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- System Section -->
                 <TextBlock Text="Система"
                            FontFamily="{StaticResource CleanDisplayFont}"
                            FontSize="16"
@@ -374,7 +359,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Links / Feedback -->
                 <Border Padding="4,12,4,4">
                     <StackPanel>
                         <TextBlock FontSize="12" Foreground="{DynamicResource CleanTextMutedBrush}" TextWrapping="Wrap">
@@ -398,7 +382,6 @@
             </StackPanel>
         </ScrollViewer>
 
-        <!-- Footer -->
         <Border Grid.Row="2"
                 Padding="24,14"
                 BorderBrush="{DynamicResource CleanBorderBrush}"

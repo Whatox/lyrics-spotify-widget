@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-        <!-- Color and typography tokens -->
         <Color x:Key="CleanPrimaryColor">#3B82F6</Color>
         <Color x:Key="CleanPrimaryHoverColor">#2563EB</Color>
         <Color x:Key="CleanPrimaryActiveColor">#1D4ED8</Color>
@@ -20,7 +19,6 @@
         <SolidColorBrush x:Key="CleanWarningBrush" Color="{StaticResource CleanWarningColor}" />
         <SolidColorBrush x:Key="CleanDangerBrush" Color="{StaticResource CleanDangerColor}" />
 
-        <!-- Dynamic surface/text tokens updated at runtime by ThemeService -->
         <SolidColorBrush x:Key="CleanSurfaceBrush" Color="#0F1117" />
         <SolidColorBrush x:Key="CleanSurfaceMutedBrush" Color="#171B24" />
         <SolidColorBrush x:Key="CleanControlBgBrush" Color="#121620" />
@@ -33,7 +31,6 @@
         <FontFamily x:Key="CleanBodyFont">Roboto, Segoe UI Variable Text, Segoe UI</FontFamily>
         <FontFamily x:Key="CleanMonoFont">Inconsolata, Consolas, Courier New</FontFamily>
 
-        <!-- Primary Button -->
         <Style x:Key="CleanPrimaryButton" TargetType="Button">
             <Setter Property="Background" Value="{StaticResource CleanPrimaryBrush}" />
             <Setter Property="Foreground" Value="White" />
@@ -89,7 +86,6 @@
             </Setter>
         </Style>
 
-        <!-- Secondary Button -->
         <Style x:Key="CleanSecondaryButton" TargetType="Button">
             <Setter Property="Background" Value="{DynamicResource CleanControlBgBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource CleanTextBrush}" />
@@ -147,7 +143,6 @@
             </Setter>
         </Style>
 
-        <!-- Clean TextBox -->
         <Style x:Key="CleanTextBox" TargetType="TextBox">
             <Setter Property="Background" Value="{DynamicResource CleanControlBgBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource CleanTextBrush}" />
@@ -178,7 +173,6 @@
             </Setter>
         </Style>
 
-        <!-- Clean ComboBoxItem -->
         <Style x:Key="CleanComboBoxItemStyle" TargetType="ComboBoxItem">
             <Setter Property="Foreground" Value="{DynamicResource CleanTextBrush}" />
             <Setter Property="Background" Value="Transparent" />
@@ -210,7 +204,6 @@
             </Setter>
         </Style>
 
-        <!-- Clean Animated ComboBox -->
         <Style x:Key="CleanComboBox" TargetType="ComboBox">
             <Setter Property="Background" Value="{DynamicResource CleanControlBgBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource CleanTextBrush}" />
@@ -330,7 +323,6 @@
             </Setter>
         </Style>
 
-        <!-- Clean Themed ContextMenu & MenuItem -->
         <Style TargetType="ContextMenu">
             <Setter Property="Background" Value="{DynamicResource CleanSurfaceMutedBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource CleanTextBrush}" />

@@ -94,7 +94,6 @@ public partial class MainWindow : Window
     public void ApplySettings()
     {
         var bgAlpha = (byte)Math.Clamp(Math.Round(_settings.BackgroundOpacity * 255), 0, 245);
-        // Keep alpha at least 1 so right-click and drag hit-testing keep working at 0% opacity.
         var hitTestAlpha = bgAlpha == 0 ? (byte)1 : bgAlpha;
         var bgColor = System.Windows.Media.Color.FromArgb(hitTestAlpha, 17, 24, 39);
 
@@ -215,7 +214,6 @@ public partial class MainWindow : Window
             }
             catch
             {
-                // Keep polling resilient on transient network errors.
             }
 
             var delayMs = _settings.IsSpotifyConnected ? 1300 : 900;
@@ -305,7 +303,6 @@ public partial class MainWindow : Window
             return;
         }
 
-        // +220 ms lookahead compensates for Spotify API / audio buffer latency so lines do not trail vocals.
         var progressMs = _currentTrack.EstimatedProgressMs + _settings.SyncOffsetMs + 220;
         var lines = _currentLyrics.Lines;
 
@@ -356,7 +353,6 @@ public partial class MainWindow : Window
             StartSyncedLineTypewriter(text, lineStartMs, availableMs);
         }
 
-        // Continuously pace the active lyric line directly against track progress.
         if (!_isStatusMessageMode && _activeLineIndex >= 0 && !string.IsNullOrEmpty(_targetLineText))
         {
             UpdateSyncedTypewriterFrame(progressMs);
@@ -396,8 +392,6 @@ public partial class MainWindow : Window
 
         if (_settings.AutoTypingSpeed)
         {
-            // Fit typing smoothly into the line's real musical window so fast verses never lag behind
-            // and long pauses still finish reading at a natural pace.
             var naturalMs = Math.Clamp(line.Length * 62.0, 420.0, 4200.0);
             var windowCapMs = Math.Max(180.0, availableMs * 0.78);
             _activeLineTypeDurationMs = Math.Min(naturalMs, windowCapMs);
@@ -423,7 +417,6 @@ public partial class MainWindow : Window
             ? 1.0
             : Math.Clamp(elapsedMs / _activeLineTypeDurationMs, 0.0, 1.0);
 
-        // Slight ease-out so the opening words appear promptly without trailing behind the vocal.
         var eased = Math.Pow(ratio, 0.85);
         var targetChars = Math.Clamp((int)Math.Ceiling(eased * _targetLineText.Length), 1, _targetLineText.Length);
         if (targetChars == _typedLength)

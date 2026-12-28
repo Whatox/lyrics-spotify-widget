@@ -50,7 +50,6 @@ public sealed class SettingsService
         }
         catch
         {
-            // Ignore write races on shutdown.
         }
     }
 }

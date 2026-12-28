@@ -13,7 +13,6 @@
         MouseLeave="Window_MouseLeave">
 
     <Grid>
-        <!-- Main widget surface -->
         <Border x:Name="CardBorder"
                 CornerRadius="14"
                 BorderThickness="1"
@@ -38,7 +37,6 @@
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Active lyric line (typed letter-by-letter) -->
                 <TextBlock x:Name="LyricTextBlock"
                            Grid.Row="0"
                            FontFamily="{StaticResource CleanDisplayFont}"
@@ -49,7 +47,6 @@
                            LineHeight="34"
                            Text="Ожидание трека..." />
 
-                <!-- Artist - Track in smaller letters below -->
                 <TextBlock x:Name="MetaTextBlock"
                            Grid.Row="1"
                            Margin="0,8,0,0"
@@ -61,7 +58,6 @@
             </Grid>
         </Border>
 
-        <!-- Invisible resize handles on all 4 edges and 4 corners -->
         <Thumb x:Name="ResizeTop" Height="6" VerticalAlignment="Top" Cursor="SizeNS" Opacity="0" DragDelta="ResizeTop_DragDelta" />
         <Thumb x:Name="ResizeBottom" Height="6" VerticalAlignment="Bottom" Cursor="SizeNS" Opacity="0" DragDelta="ResizeBottom_DragDelta" />
         <Thumb x:Name="ResizeLeft" Width="6" HorizontalAlignment="Left" Cursor="SizeWE" Opacity="0" DragDelta="ResizeLeft_DragDelta" />
@@ -72,7 +68,6 @@
         <Thumb x:Name="ResizeBottomLeft" Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Bottom" Cursor="SizeNESW" Opacity="0" DragDelta="ResizeBottomLeft_DragDelta" />
         <Thumb x:Name="ResizeBottomRight" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Cursor="SizeNWSE" Opacity="0" DragDelta="ResizeBottomRight_DragDelta" />
 
-        <!-- Subtle corner resize cue visible only on hover when unlocked -->
         <Path x:Name="CornerGripVisual"
               Data="M 10,2 L 2,10 M 10,6 L 6,10"
               Stroke="#80FFFFFF"

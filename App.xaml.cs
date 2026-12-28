@@ -132,7 +132,6 @@ public partial class App : System.Windows.Application
         }
         catch
         {
-            // Fall back to generated icon if resource is missing.
         }
 
         return CreateMinimalIcon();

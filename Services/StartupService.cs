@@ -49,7 +49,6 @@ public static class StartupService
         }
         catch
         {
-            // Ignore registry errors.
         }
     }
 }

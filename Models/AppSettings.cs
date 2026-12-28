@@ -16,7 +16,6 @@ public sealed class AppSettings
     public double WindowWidth { get; set; } = 560;
     public double WindowHeight { get; set; } = 136;
 
-    /// <summary>0.0 = fully transparent background, 0.95 = nearly opaque card.</summary>
     public double BackgroundOpacity { get; set; } = 0.42;
     public double CornerRadius { get; set; } = 14;
     public string TextAlignment { get; set; } = "Left"; // "Left", "Center", "Right"

@@ -69,13 +69,11 @@ public static class DesktopPinning
             return;
         }
 
-        // Hide from Alt+Tab and Taskbar.
         var exStyle = GetWindowLongPtr(hwnd, GWL_EXSTYLE).ToInt64();
         exStyle |= WS_EX_TOOLWINDOW;
         exStyle &= ~WS_EX_APPWINDOW;
         SetWindowLongPtr(hwnd, GWL_EXSTYLE, new IntPtr(exStyle));
 
-        // Own the widget by the desktop shell host so Win+D keeps it visible on the desktop.
         var desktopHost = FindDesktopHostWindow();
         if (desktopHost != IntPtr.Zero)
         {
@@ -105,8 +103,6 @@ public static class DesktopPinning
             var desktopHost = FindDesktopHostWindow();
             if (desktopHost != IntPtr.Zero)
             {
-                // Place directly above the desktop shell host (so it is behind all normal windows
-                // but never disappears behind the wallpaper).
                 var aboveDesktop = GetWindow(desktopHost, GW_HWNDPREV);
                 if (aboveDesktop != IntPtr.Zero && aboveDesktop != hwnd)
                 {
@@ -154,8 +150,6 @@ public static class DesktopPinning
     {
         if (msg == WM_WINDOWPOSCHANGING && lParam != IntPtr.Zero && !_updatingZOrder)
         {
-            // Keep the widget locked at its desktop Z-order layer: never rise over normal windows
-            // and never sink behind the desktop wallpaper while dragging or resizing.
             var pos = Marshal.PtrToStructure<WINDOWPOS>(lParam);
             pos.flags |= SWP_NOZORDER;
             Marshal.StructureToPtr(pos, lParam, false);
