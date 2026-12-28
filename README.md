@@ -1,6 +1,6 @@
 # Lyrics Spotify Widget
 
-Виджет для рабочего стола windows, который выводит текст текущей песни из spotify с эффектом написания 
+Виджет для рабочего стола, который выводит текст текущей песни из spotify с эффектом написания 
 
 ![](https://github.com/Whatox/lyrics-spotify-widget/blob/main/xb1nffm.png?raw=true)
 
