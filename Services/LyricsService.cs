@@ -15,9 +15,6 @@ public sealed partial class LyricsService
     private string _spotifyWebToken = string.Empty;
     private DateTimeOffset _spotifyWebTokenExpiry = DateTimeOffset.MinValue;
 
-    private string _mxmUserToken = string.Empty;
-    private DateTimeOffset _mxmTokenExpiry = DateTimeOffset.MinValue;
-
     [GeneratedRegex(@"\s*[\(\[](?:feat\.?|ft\.?|with|prod\.?|remaster|deluxe|explicit|version|radio edit)[^\)\]]*[\)\]]", RegexOptions.IgnoreCase)]
     private static partial Regex NoiseBracketsRegex();
 
@@ -77,22 +74,7 @@ public sealed partial class LyricsService
             plainFallback ??= lrclib;
         }
 
-        // 3. Musixmatch (same synced lyrics database as Spotify)
-        var mxm = await RunWithTimeoutAsync(
-            token => TryMusixmatchAsync(primaryArtist, cleanTitle, track.DurationMs, token),
-            4500,
-            ct);
-        if (mxm is not null && mxm.Lines.Count > 0)
-        {
-            if (mxm.IsSynced)
-            {
-                _cache[track.CacheKey] = mxm;
-                return mxm;
-            }
-            plainFallback ??= mxm;
-        }
-
-        // 4. NetEase Cloud Music (synced LRC fallback)
+        // 3. NetEase Cloud Music (synced LRC fallback with strict artist/title check)
         var netease = await RunWithTimeoutAsync(
             token => TryNetEaseAsync(primaryArtist, cleanTitle, track.DurationMs, token),
             3500,
@@ -107,7 +89,7 @@ public sealed partial class LyricsService
             plainFallback ??= netease;
         }
 
-        // 5. Lyrics.ovh (plain lyrics fallback)
+        // 4. Lyrics.ovh (plain lyrics fallback)
         if (plainFallback is null)
         {
             plainFallback = await RunWithTimeoutAsync(
@@ -182,7 +164,9 @@ public sealed partial class LyricsService
         var lines = new List<LyricLine>();
         foreach (var item in linesEl.EnumerateArray())
         {
-            var words = item.TryGetProperty("words", out var wEl) ? wEl.GetString()?.Trim() ?? string.Empty : string.Empty;
+            var words = item.TryGetProperty("words", out var wEl)
+                ? LrcParser.NormalizeDashes(wEl.GetString()?.Trim() ?? string.Empty)
+                : string.Empty;
             var startStr = item.TryGetProperty("startTimeMs", out var sEl) ? sEl.GetString() : "0";
             _ = int.TryParse(startStr, out var startMs);
             lines.Add(new LyricLine(startMs, words));
@@ -358,135 +342,6 @@ public sealed partial class LyricsService
         return null;
     }
 
-    private async Task<LyricsResult?> TryMusixmatchAsync(
-        string artist,
-        string title,
-        int durationMs,
-        CancellationToken ct)
-    {
-        var token = await GetMusixmatchTokenAsync(ct);
-        if (string.IsNullOrWhiteSpace(token))
-        {
-            return null;
-        }
-
-        var url =
-            "https://apic-desktop.musixmatch.com/ws/1.1/macro.subtitles.get" +
-            "?format=json&namespace=lyrics_richsynched&subtitle_format=lrc" +
-            $"&app_id=web-desktop-app-v1.0&usertoken={Uri.EscapeDataString(token)}" +
-            $"&q_artist={Uri.EscapeDataString(artist)}&q_track={Uri.EscapeDataString(title)}";
-
-        if (durationMs > 0)
-        {
-            url += $"&f_subtitle_length={durationMs / 1000}&f_subtitle_length_max_deviation=15";
-        }
-
-        using var req = new HttpRequestMessage(HttpMethod.Get, url);
-        req.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0");
-        req.Headers.TryAddWithoutValidation("Cookie", "AWSELB=0");
-
-        using var res = await _http.SendAsync(req, ct);
-        if (!res.IsSuccessStatusCode)
-        {
-            return null;
-        }
-
-        var json = await res.Content.ReadAsStringAsync(ct);
-        using var doc = JsonDocument.Parse(json);
-
-        if (!doc.RootElement.TryGetProperty("message", out var msg) ||
-            !msg.TryGetProperty("body", out var body) ||
-            !body.TryGetProperty("macro_calls", out var calls))
-        {
-            return null;
-        }
-
-        // Synced subtitles first
-        if (calls.TryGetProperty("track.subtitles.get", out var subCall) &&
-            subCall.TryGetProperty("message", out var subMsg) &&
-            subMsg.TryGetProperty("body", out var subBody) &&
-            subBody.ValueKind == JsonValueKind.Object &&
-            subBody.TryGetProperty("subtitle_list", out var subList) &&
-            subList.ValueKind == JsonValueKind.Array)
-        {
-            foreach (var entry in subList.EnumerateArray())
-            {
-                if (entry.TryGetProperty("subtitle", out var subObj) &&
-                    subObj.TryGetProperty("subtitle_body", out var subBodyStr))
-                {
-                    var lrc = subBodyStr.GetString();
-                    if (!string.IsNullOrWhiteSpace(lrc))
-                    {
-                        var lines = LrcParser.ParseLrc(lrc);
-                        if (lines.Count > 0)
-                        {
-                            return new LyricsResult(lines, true, "Musixmatch");
-                        }
-                    }
-                }
-            }
-        }
-
-        // Plain lyrics fallback
-        if (calls.TryGetProperty("track.lyrics.get", out var lyrCall) &&
-            lyrCall.TryGetProperty("message", out var lyrMsg) &&
-            lyrMsg.TryGetProperty("body", out var lyrBody) &&
-            lyrBody.ValueKind == JsonValueKind.Object &&
-            lyrBody.TryGetProperty("lyrics", out var lyrObj) &&
-            lyrObj.TryGetProperty("lyrics_body", out var lyrBodyStr))
-        {
-            var plain = lyrBodyStr.GetString();
-            if (!string.IsNullOrWhiteSpace(plain))
-            {
-                var lines = LrcParser.BuildTimedFromPlain(plain, durationMs);
-                if (lines.Count > 0)
-                {
-                    return new LyricsResult(lines, false, "Musixmatch");
-                }
-            }
-        }
-
-        return null;
-    }
-
-    private async Task<string?> GetMusixmatchTokenAsync(CancellationToken ct)
-    {
-        if (!string.IsNullOrWhiteSpace(_mxmUserToken) &&
-            _mxmTokenExpiry > DateTimeOffset.UtcNow.AddMinutes(1))
-        {
-            return _mxmUserToken;
-        }
-
-        using var req = new HttpRequestMessage(
-            HttpMethod.Get,
-            "https://apic-desktop.musixmatch.com/ws/1.1/token.get?app_id=web-desktop-app-v1.0");
-        req.Headers.TryAddWithoutValidation("User-Agent", "Mozilla/5.0");
-        req.Headers.TryAddWithoutValidation("Cookie", "AWSELB=0");
-
-        using var res = await _http.SendAsync(req, ct);
-        if (!res.IsSuccessStatusCode)
-        {
-            return null;
-        }
-
-        var json = await res.Content.ReadAsStringAsync(ct);
-        using var doc = JsonDocument.Parse(json);
-        if (doc.RootElement.TryGetProperty("message", out var msg) &&
-            msg.TryGetProperty("body", out var body) &&
-            body.TryGetProperty("user_token", out var tokEl))
-        {
-            var tok = tokEl.GetString();
-            if (!string.IsNullOrWhiteSpace(tok) && !tok.Contains("UpgradeOnly", StringComparison.OrdinalIgnoreCase))
-            {
-                _mxmUserToken = tok;
-                _mxmTokenExpiry = DateTimeOffset.UtcNow.AddMinutes(10);
-                return _mxmUserToken;
-            }
-        }
-
-        return null;
-    }
-
     private static LyricsResult? ParseLrclibItem(string json, int durationMs)
     {
         using var doc = JsonDocument.Parse(json);
@@ -543,6 +398,9 @@ public sealed partial class LyricsService
             return null;
         }
 
+        var normArtist = NormalizeForMatch(artist);
+        var normTitle = NormalizeForMatch(title);
+
         long bestSongId = 0;
         foreach (var song in songsEl.EnumerateArray())
         {
@@ -553,7 +411,38 @@ public sealed partial class LyricsService
 
             if (durationMs > 0 && song.TryGetProperty("duration", out var dEl) && dEl.ValueKind == JsonValueKind.Number)
             {
-                if (Math.Abs(dEl.GetInt32() - durationMs) > 25_000)
+                if (Math.Abs(dEl.GetInt32() - durationMs) > 20_000)
+                {
+                    continue;
+                }
+            }
+
+            var songTitle = NormalizeForMatch(song.TryGetProperty("name", out var nEl) ? nEl.GetString() : null);
+            if (!string.IsNullOrEmpty(normTitle) &&
+                !songTitle.Contains(normTitle, StringComparison.Ordinal) &&
+                !normTitle.Contains(songTitle, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(normArtist) &&
+                song.TryGetProperty("artists", out var artistsEl) &&
+                artistsEl.ValueKind == JsonValueKind.Array)
+            {
+                var artistMatched = false;
+                foreach (var a in artistsEl.EnumerateArray())
+                {
+                    var aName = NormalizeForMatch(a.TryGetProperty("name", out var anEl) ? anEl.GetString() : null);
+                    if (!string.IsNullOrEmpty(aName) &&
+                        (aName.Contains(normArtist, StringComparison.Ordinal) ||
+                         normArtist.Contains(aName, StringComparison.Ordinal)))
+                    {
+                        artistMatched = true;
+                        break;
+                    }
+                }
+
+                if (!artistMatched)
                 {
                     continue;
                 }

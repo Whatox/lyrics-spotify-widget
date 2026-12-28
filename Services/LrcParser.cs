@@ -11,6 +11,20 @@ public static partial class LrcParser
     [GeneratedRegex(@"<\d{1,3}:\d{2}(?:[.:]\d{1,3})?>")]
     private static partial Regex InlineTagRegex();
 
+    public static string NormalizeDashes(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return text;
+        }
+
+        return text
+            .Replace('\u2014', '-') // em dash —
+            .Replace('\u2013', '-') // en dash –
+            .Replace('\u2015', '-') // horizontal bar ―
+            .Replace('\u2212', '-'); // minus sign −
+    }
+
     public static List<LyricLine> ParseLrc(string lrcContent)
     {
         var result = new List<LyricLine>();
@@ -30,7 +44,7 @@ public static partial class LrcParser
             }
 
             var text = TimestampRegex().Replace(line, string.Empty);
-            text = InlineTagRegex().Replace(text, string.Empty).Trim();
+            text = NormalizeDashes(InlineTagRegex().Replace(text, string.Empty).Trim());
 
             foreach (Match match in matches)
             {
@@ -84,7 +98,7 @@ public static partial class LrcParser
         for (var i = 0; i < lines.Count; i++)
         {
             var timeMs = introMs + (int)(i * stepMs);
-            result.Add(new LyricLine(timeMs, lines[i]));
+            result.Add(new LyricLine(timeMs, NormalizeDashes(lines[i])));
         }
 
         return result;

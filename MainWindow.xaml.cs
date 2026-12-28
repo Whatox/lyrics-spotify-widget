@@ -250,7 +250,7 @@ public partial class MainWindow : Window
                          !string.Equals(_currentTrack.CacheKey, track.CacheKey, StringComparison.Ordinal);
 
         _currentTrack = track;
-        MetaTextBlock.Text = track.DisplayMeta;
+        MetaTextBlock.Text = LrcParser.NormalizeDashes(track.DisplayMeta);
 
         if (isNewTrack)
         {
@@ -305,13 +305,14 @@ public partial class MainWindow : Window
             return;
         }
 
-        var progressMs = _currentTrack.EstimatedProgressMs + _settings.SyncOffsetMs;
+        // +220 ms lookahead compensates for Spotify API / audio buffer latency so lines do not trail vocals.
+        var progressMs = _currentTrack.EstimatedProgressMs + _settings.SyncOffsetMs + 220;
         var lines = _currentLyrics.Lines;
 
         var activeIndex = -1;
         for (var i = 0; i < lines.Count; i++)
         {
-            if (lines[i].TimeMs <= progressMs + 80)
+            if (lines[i].TimeMs <= progressMs)
             {
                 activeIndex = i;
             }
@@ -422,7 +423,9 @@ public partial class MainWindow : Window
             ? 1.0
             : Math.Clamp(elapsedMs / _activeLineTypeDurationMs, 0.0, 1.0);
 
-        var targetChars = (int)Math.Ceiling(ratio * _targetLineText.Length);
+        // Slight ease-out so the opening words appear promptly without trailing behind the vocal.
+        var eased = Math.Pow(ratio, 0.85);
+        var targetChars = Math.Clamp((int)Math.Ceiling(eased * _targetLineText.Length), 1, _targetLineText.Length);
         if (targetChars == _typedLength)
         {
             return;
