@@ -149,29 +149,15 @@
                                 Margin="0,0,0,16"
                                 ValueChanged="SliderChanged" />
 
-                        <!-- Theme & Alignment -->
-                        <Grid Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="16" />
-                                <ColumnDefinition Width="*" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="Тема виджета" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,0,0,6" />
-                                <ComboBox x:Name="ThemeCombo" Height="36" SelectionChanged="ComboChanged">
-                                    <ComboBoxItem Content="Темная" Tag="Dark" />
-                                    <ComboBoxItem Content="Светлая" Tag="Light" />
-                                </ComboBox>
-                            </StackPanel>
-                            <StackPanel Grid.Column="2">
-                                <TextBlock Text="Выравнивание текста" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,0,0,6" />
-                                <ComboBox x:Name="AlignmentCombo" Height="36" SelectionChanged="ComboChanged">
-                                    <ComboBoxItem Content="По левому краю" Tag="Left" />
-                                    <ComboBoxItem Content="По центру" Tag="Center" />
-                                    <ComboBoxItem Content="По правому краю" Tag="Right" />
-                                </ComboBox>
-                            </StackPanel>
-                        </Grid>
+                        <!-- Alignment -->
+                        <StackPanel Margin="0,0,0,16">
+                            <TextBlock Text="Выравнивание текста" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" Margin="0,0,0,6" />
+                            <ComboBox x:Name="AlignmentCombo" Height="36" SelectionChanged="ComboChanged">
+                                <ComboBoxItem Content="По левому краю" Tag="Left" />
+                                <ComboBoxItem Content="По центру" Tag="Center" />
+                                <ComboBoxItem Content="По правому краю" Tag="Right" />
+                            </ComboBox>
+                        </StackPanel>
 
                         <!-- Corner radius -->
                         <Grid Margin="0,0,0,8">

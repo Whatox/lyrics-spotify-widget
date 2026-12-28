@@ -91,31 +91,18 @@ public partial class MainWindow : Window
 
     public void ApplySettings()
     {
-        var isLight = string.Equals(_settings.Theme, "Light", StringComparison.OrdinalIgnoreCase);
-
         var bgAlpha = (byte)Math.Clamp(Math.Round(_settings.BackgroundOpacity * 255), 0, 245);
         // Keep alpha at least 1 so right-click and drag hit-testing keep working at 0% opacity.
         var hitTestAlpha = bgAlpha == 0 ? (byte)1 : bgAlpha;
-        var bgColor = isLight
-            ? System.Windows.Media.Color.FromArgb(hitTestAlpha, 255, 255, 255)
-            : System.Windows.Media.Color.FromArgb(hitTestAlpha, 17, 24, 39);
+        var bgColor = System.Windows.Media.Color.FromArgb(hitTestAlpha, 17, 24, 39);
 
         CardBorder.Background = new SolidColorBrush(bgColor);
         CardBorder.CornerRadius = new CornerRadius(Math.Clamp(_settings.CornerRadius, 0, 32));
         UpdateBorderVisual();
 
-        var textColor = isLight
-            ? System.Windows.Media.Color.FromRgb(17, 24, 39)
-            : System.Windows.Media.Color.FromRgb(255, 255, 255);
-        var metaColor = isLight
-            ? System.Windows.Media.Color.FromArgb(190, 55, 65, 81)
-            : System.Windows.Media.Color.FromArgb(195, 209, 213, 219);
-
-        LyricTextBlock.Foreground = new SolidColorBrush(textColor);
-        MetaTextBlock.Foreground = new SolidColorBrush(metaColor);
-        CornerGripVisual.Stroke = new SolidColorBrush(isLight
-            ? System.Windows.Media.Color.FromArgb(120, 17, 24, 39)
-            : System.Windows.Media.Color.FromArgb(120, 255, 255, 255));
+        LyricTextBlock.Foreground = new SolidColorBrush(System.Windows.Media.Color.FromRgb(255, 255, 255));
+        MetaTextBlock.Foreground = new SolidColorBrush(System.Windows.Media.Color.FromArgb(195, 209, 213, 219));
+        CornerGripVisual.Stroke = new SolidColorBrush(System.Windows.Media.Color.FromArgb(120, 255, 255, 255));
 
         var lyricSize = Math.Clamp(_settings.LyricFontSize, 14, 72);
         var metaSize = Math.Clamp(_settings.MetaFontSize, 10, 32);
@@ -136,10 +123,10 @@ public partial class MainWindow : Window
         {
             var shadow = new DropShadowEffect
             {
-                Color = isLight ? Colors.White : Colors.Black,
+                Color = Colors.Black,
                 BlurRadius = 8,
                 ShadowDepth = 1,
-                Opacity = isLight ? 0.55 : 0.72
+                Opacity = 0.72
             };
             LyricTextBlock.Effect = shadow;
             MetaTextBlock.Effect = shadow;
@@ -487,8 +474,6 @@ public partial class MainWindow : Window
 
     private void UpdateBorderVisual()
     {
-        var isLight = string.Equals(_settings.Theme, "Light", StringComparison.OrdinalIgnoreCase);
-
         if (_isHovered && !_settings.LockPosition)
         {
             CardBorder.BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromArgb(140, 59, 130, 246));
@@ -501,9 +486,7 @@ public partial class MainWindow : Window
         }
         else
         {
-            CardBorder.BorderBrush = new SolidColorBrush(isLight
-                ? System.Windows.Media.Color.FromArgb(65, 17, 24, 39)
-                : System.Windows.Media.Color.FromArgb(45, 255, 255, 255));
+            CardBorder.BorderBrush = new SolidColorBrush(System.Windows.Media.Color.FromArgb(45, 255, 255, 255));
         }
     }
 

@@ -65,7 +65,6 @@ public partial class SettingsWindow : Window
         LockPositionCheck.IsChecked = _settings.LockPosition;
         StartupCheck.IsChecked = StartupService.IsEnabled();
 
-        SelectComboByTag(ThemeCombo, _settings.Theme);
         SelectComboByTag(AlignmentCombo, _settings.TextAlignment);
 
         UpdateLabels();
@@ -153,7 +152,6 @@ public partial class SettingsWindow : Window
             _settings.WindowHeight = Math.Clamp(h, 80, 1200);
         }
 
-        _settings.Theme = (ThemeCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Dark";
         _settings.TextAlignment = (AlignmentCombo.SelectedItem as ComboBoxItem)?.Tag?.ToString() ?? "Left";
         _settings.TextShadow = ShadowCheck.IsChecked == true;
         _settings.ShowCursor = ShowCursorCheck.IsChecked == true;

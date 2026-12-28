@@ -19,7 +19,6 @@ public sealed class AppSettings
     /// <summary>0.0 = fully transparent background, 0.95 = nearly opaque card.</summary>
     public double BackgroundOpacity { get; set; } = 0.42;
     public double CornerRadius { get; set; } = 14;
-    public string Theme { get; set; } = "Dark"; // "Dark" or "Light"
     public string TextAlignment { get; set; } = "Left"; // "Left", "Center", "Right"
     public bool TextShadow { get; set; } = true;
 
