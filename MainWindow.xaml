@@ -1,0 +1,88 @@
+<Window x:Class="LyricsDesktopWidget.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lyrics Desktop Widget"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        MinWidth="220"
+        MinHeight="80"
+        MouseEnter="Window_MouseEnter"
+        MouseLeave="Window_MouseLeave">
+
+    <Grid>
+        <!-- Main widget surface -->
+        <Border x:Name="CardBorder"
+                CornerRadius="14"
+                BorderThickness="1"
+                BorderBrush="Transparent"
+                Padding="24,16"
+                MouseLeftButtonDown="CardBorder_MouseLeftButtonDown"
+                MouseMove="CardBorder_MouseMove"
+                MouseLeftButtonUp="CardBorder_MouseLeftButtonUp">
+            <Border.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Настройки" Click="MenuSettings_Click" />
+                    <MenuItem x:Name="MenuLockItem" Header="Закрепить позицию" Click="MenuToggleLock_Click" />
+                    <MenuItem Header="Обновить текст" Click="MenuRefresh_Click" />
+                    <Separator />
+                    <MenuItem Header="Выход" Click="MenuExit_Click" />
+                </ContextMenu>
+            </Border.ContextMenu>
+
+            <Grid VerticalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Active lyric line (typed letter-by-letter) -->
+                <TextBlock x:Name="LyricTextBlock"
+                           Grid.Row="0"
+                           FontFamily="{StaticResource CleanDisplayFont}"
+                           FontSize="26"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           LineStackingStrategy="BlockLineHeight"
+                           LineHeight="34"
+                           Text="Ожидание трека..." />
+
+                <!-- Artist - Track in smaller letters below -->
+                <TextBlock x:Name="MetaTextBlock"
+                           Grid.Row="1"
+                           Margin="0,8,0,0"
+                           FontFamily="{StaticResource CleanBodyFont}"
+                           FontSize="13"
+                           FontWeight="Normal"
+                           TextTrimming="CharacterEllipsis"
+                           Text="Spotify" />
+            </Grid>
+        </Border>
+
+        <!-- Invisible resize handles on all 4 edges and 4 corners -->
+        <Thumb x:Name="ResizeTop" Height="6" VerticalAlignment="Top" Cursor="SizeNS" Opacity="0" DragDelta="ResizeTop_DragDelta" />
+        <Thumb x:Name="ResizeBottom" Height="6" VerticalAlignment="Bottom" Cursor="SizeNS" Opacity="0" DragDelta="ResizeBottom_DragDelta" />
+        <Thumb x:Name="ResizeLeft" Width="6" HorizontalAlignment="Left" Cursor="SizeWE" Opacity="0" DragDelta="ResizeLeft_DragDelta" />
+        <Thumb x:Name="ResizeRight" Width="6" HorizontalAlignment="Right" Cursor="SizeWE" Opacity="0" DragDelta="ResizeRight_DragDelta" />
+
+        <Thumb x:Name="ResizeTopLeft" Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="SizeNWSE" Opacity="0" DragDelta="ResizeTopLeft_DragDelta" />
+        <Thumb x:Name="ResizeTopRight" Width="12" Height="12" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="SizeNESW" Opacity="0" DragDelta="ResizeTopRight_DragDelta" />
+        <Thumb x:Name="ResizeBottomLeft" Width="12" Height="12" HorizontalAlignment="Left" VerticalAlignment="Bottom" Cursor="SizeNESW" Opacity="0" DragDelta="ResizeBottomLeft_DragDelta" />
+        <Thumb x:Name="ResizeBottomRight" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Bottom" Cursor="SizeNWSE" Opacity="0" DragDelta="ResizeBottomRight_DragDelta" />
+
+        <!-- Subtle corner resize cue visible only on hover when unlocked -->
+        <Path x:Name="CornerGripVisual"
+              Data="M 10,2 L 2,10 M 10,6 L 6,10"
+              Stroke="#80FFFFFF"
+              StrokeThickness="1.2"
+              Width="12"
+              Height="12"
+              HorizontalAlignment="Right"
+              VerticalAlignment="Bottom"
+              Margin="0,0,6,6"
+              IsHitTestVisible="False"
+              Visibility="Collapsed" />
+    </Grid>
+</Window>
