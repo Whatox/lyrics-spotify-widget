@@ -1,6 +1,8 @@
+using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Navigation;
 using LyricsDesktopWidget.Models;
 using LyricsDesktopWidget.Services;
 
@@ -252,5 +254,18 @@ public partial class SettingsWindow : Window
     {
         ApplyAndSaveFromUi();
         Close();
+    }
+
+    private void Hyperlink_RequestNavigate(object sender, RequestNavigateEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+        }
+        catch
+        {
+            // Ignore browser launch errors.
+        }
+        e.Handled = true;
     }
 }

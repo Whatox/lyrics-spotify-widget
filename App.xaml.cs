@@ -87,7 +87,7 @@ public partial class App : System.Windows.Application
 
         _trayIcon = new Forms.NotifyIcon
         {
-            Icon = CreateMinimalIcon(),
+            Icon = LoadAppIcon(),
             Text = "Lyrics Desktop Widget (нажмите для настроек)",
             Visible = true,
             ContextMenuStrip = menu
@@ -108,6 +108,25 @@ public partial class App : System.Windows.Application
         _settings.BackgroundOpacity = value;
         _settingsService.Save(_settings);
         _widgetWindow?.ApplySettings();
+    }
+
+    private static Icon LoadAppIcon()
+    {
+        try
+        {
+            var streamInfo = GetResourceStream(new Uri("pack://application:,,,/Assets/app.ico"));
+            if (streamInfo?.Stream is not null)
+            {
+                using var stream = streamInfo.Stream;
+                return new Icon(stream, new System.Drawing.Size(32, 32));
+            }
+        }
+        catch
+        {
+            // Fall back to generated icon if resource is missing.
+        }
+
+        return CreateMinimalIcon();
     }
 
     private static Icon CreateMinimalIcon()

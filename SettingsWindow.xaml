@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Настройки виджета"
+        Icon="Assets/app.ico"
         Width="560"
         Height="680"
         MinWidth="460"
@@ -364,6 +365,28 @@
                                    Foreground="{StaticResource CleanTextMutedBrush}"
                                    TextWrapping="Wrap"
                                    Text="Источники текстов: Spotify (при наличии sp_dc), LRCLIB, NetEase, Lyrics.ovh." />
+                    </StackPanel>
+                </Border>
+
+                <!-- Links / Feedback -->
+                <Border Padding="4,12,4,4">
+                    <StackPanel>
+                        <TextBlock FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}" TextWrapping="Wrap">
+                            <Run Text="Если нашли баг или есть идея: " />
+                            <Hyperlink NavigateUri="https://github.com/Whatox/lyrics-spotify-widget/issues"
+                                       Foreground="{StaticResource CleanPrimaryBrush}"
+                                       RequestNavigate="Hyperlink_RequestNavigate">
+                                <Run Text="открыть Issues на GitHub" />
+                            </Hyperlink>
+                        </TextBlock>
+                        <TextBlock Margin="0,4,0,0" FontSize="12" Foreground="{StaticResource CleanTextMutedBrush}">
+                            <Run Text="Автор: " />
+                            <Hyperlink NavigateUri="https://github.com/Whatox/"
+                                       Foreground="{StaticResource CleanPrimaryBrush}"
+                                       RequestNavigate="Hyperlink_RequestNavigate">
+                                <Run Text="github.com/Whatox" />
+                            </Hyperlink>
+                        </TextBlock>
                     </StackPanel>
                 </Border>
             </StackPanel>
