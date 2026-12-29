@@ -248,7 +248,10 @@ public partial class MainWindow : Window
                          !string.Equals(_currentTrack.CacheKey, track.CacheKey, StringComparison.Ordinal);
 
         _currentTrack = track;
-        MetaTextBlock.Text = LrcParser.NormalizeDashes(track.DisplayMeta);
+        var baseMeta = LrcParser.NormalizeDashes(track.DisplayMeta);
+        MetaTextBlock.Text = !isNewTrack && _currentLyrics is not null && !_currentLyrics.IsSynced
+            ? baseMeta + " (без синхр.)"
+            : baseMeta;
 
         if (isNewTrack)
         {
@@ -288,6 +291,10 @@ public partial class MainWindow : Window
                 {
                     StartTypewriter("Текст не найден", 1500);
                 }
+                else if (!result.IsSynced)
+                {
+                    MetaTextBlock.Text = LrcParser.NormalizeDashes(track.DisplayMeta) + " (без синхр.)";
+                }
             });
         }
         finally
@@ -303,7 +310,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var progressMs = _currentTrack.EstimatedProgressMs + _settings.SyncOffsetMs + 220;
+        var progressMs = _currentTrack.EstimatedProgressMs + _settings.SyncOffsetMs;
         var lines = _currentLyrics.Lines;
 
         var activeIndex = -1;
@@ -417,8 +424,7 @@ public partial class MainWindow : Window
             ? 1.0
             : Math.Clamp(elapsedMs / _activeLineTypeDurationMs, 0.0, 1.0);
 
-        var eased = Math.Pow(ratio, 0.85);
-        var targetChars = Math.Clamp((int)Math.Ceiling(eased * _targetLineText.Length), 1, _targetLineText.Length);
+        var targetChars = Math.Clamp((int)Math.Ceiling(ratio * _targetLineText.Length), 1, _targetLineText.Length);
         if (targetChars == _typedLength)
         {
             return;
