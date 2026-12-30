@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyrics Spotify Widget — текст песен на рабочем столе Windows</title>
+  <meta name="description" content="Легкий виджет для рабочего стола Windows, который выводит текст текущей песни из Spotify по буквам." />
+  <link rel="icon" type="image/png" href="app.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Roboto:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a class="brand" href="#top">
+        <img src="app.png" alt="" width="32" height="32" class="brand-icon" />
+        <span class="brand-name">Lyrics Spotify Widget</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#demo">Демо</a>
+        <a href="#setup">Установка</a>
+      </nav>
+
+      <div class="top-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Переключить тему" title="Переключить тему">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Whatox/lyrics-spotify-widget/releases/latest" target="_blank" rel="noopener">
+          Скачать
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="chip">Windows 10 / 11 · .NET 10 · Open Source</div>
+        <h1 class="hero-title">Текст песен Spotify прямо на рабочем столе</h1>
+        <p class="hero-subtitle">
+          Минималистичный виджет для Windows. Печатает активную строку песни по буквам, остается строго позади всех окон и не отвлекает от работы.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Whatox/lyrics-spotify-widget/releases/latest" target="_blank" rel="noopener">
+            Скачать для Windows
+          </a>
+          <a class="btn btn-tonal" href="#demo">
+            Попробовать демо
+          </a>
+          <a class="btn btn-outlined" href="https://github.com/Whatox/lyrics-spotify-widget" target="_blank" rel="noopener">
+            GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Возможности</h2>
+          <p class="section-desc">Ничего лишнего. Только нужные инструменты для аккуратного отображения текста.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card feature-card">
+            <div class="feature-badge">01</div>
+            <h3>Только на рабочем столе</h3>
+            <p>Окно привязано к слою рабочего стола, скрыто из Alt+Tab и панели задач, не сворачивается по Win+D и не перекрывает другие программы.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge">02</div>
+            <h3>Любое место и размер</h3>
+            <p>Перетаскивайте виджет в любую точку экрана и меняйте размеры за любой край или угол. Позицию можно закрепить в один клик.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge">03</div>
+            <h3>Печать по буквам в такт</h3>
+            <p>Скорость набора автоматически подстраивается под темп текущей строки. Для тонкой калибровки есть ползунок сдвига синхронизации.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge">04</div>
+            <h3>Несколько источников</h3>
+            <p>Поддержка Spotify API (OAuth PKCE) и Windows Media Session. Тексты загружаются из LRCLIB, NetEase и Lyrics.ovh.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge">05</div>
+            <h3>Управление из трея</h3>
+            <p>Левый клик по значку в трее открывает настройки, правый дает быстрый доступ к прозрачности фона, блокировке и обновлению текста.</p>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-badge">06</div>
+            <h3>Автотема и автозапуск</h3>
+            <p>Окно настроек и меню трея сами подстраиваются под темную или светлую тему Windows. Запуск вместе с системой включается одной галочкой.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Быстрый старт</h2>
+          <p class="section-desc">Три шага до рабочего виджета.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="card step-card">
+            <span class="step-num">1</span>
+            <h3>Скачайте релиз</h3>
+            <p>Возьмите готовый <code>LyricsSpotifyWidget.exe</code> из раздела <a href="https://github.com/Whatox/lyrics-spotify-widget/releases" target="_blank" rel="noopener">Releases</a> и запустите его.</p>
+          </div>
+
+          <div class="card step-card">
+            <span class="step-num">2</span>
+            <h3>Подключите Spotify</h3>
+            <p>В <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Spotify Developer Dashboard</a> добавьте Redirect URI и нажмите "Подключить" в настройках:</p>
+            <div class="copy-row">
+              <code id="redirectUriText">http://127.0.0.1:8888/callback</code>
+              <button id="copyRedirectBtn" class="btn btn-tonal btn-xs" type="button">Копировать</button>
+            </div>
+          </div>
+
+          <div class="card step-card">
+            <span class="step-num">3</span>
+            <h3>Настройте под обои</h3>
+            <p>Задайте прозрачность фона, размер шрифта, выравнивание и закрепите виджет в нужном месте рабочего стола.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="demo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Интерактивное демо</h2>
+          <p class="section-desc">Переключайте треки в мини-плеере слева и смотрите, как виджет печатает текст справа.</p>
+        </div>
+
+        <div class="demo-layout">
+          <!-- Left: Mini Player + Widget Controls -->
+          <div class="card player-card">
+            <div class="player-header">
+              <div class="track-cover" id="demoCover" aria-hidden="true">KM</div>
+              <div class="track-meta">
+                <div class="track-title" id="demoTitle">Марихуана</div>
+                <div class="track-artist" id="demoArtist">kizaru</div>
+              </div>
+              <span class="status-pill" id="demoStatusPill">Воспроизведение</span>
+            </div>
+
+            <div class="player-progress">
+              <input id="demoSeek" type="range" min="0" max="1000" value="0" aria-label="Позиция трека" />
+              <div class="time-row">
+                <span id="demoCurrentTime">0:00</span>
+                <span id="demoTotalTime">0:24</span>
+              </div>
+            </div>
+
+            <div class="player-controls">
+              <button id="prevTrackBtn" class="icon-btn" type="button" aria-label="Предыдущий трек" title="Предыдущий трек">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"></path>
+                </svg>
+              </button>
+
+              <button id="playPauseBtn" class="fab-play" type="button" aria-label="Пауза">
+                <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" hidden>
+                  <path d="M8 5v14l11-7z"></path>
+                </svg>
+                <svg id="pauseIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                </svg>
+              </button>
+
+              <button id="nextTrackBtn" class="icon-btn" type="button" aria-label="Следующий трек" title="Следующий трек">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="track-list" role="listbox" aria-label="Выбор демо-трека">
+              <button class="track-item is-active" type="button" data-track="0">
+                <span class="track-item-name">kizaru - Марихуана</span>
+                <span class="track-item-tag">синхр.</span>
+              </button>
+              <button class="track-item" type="button" data-track="1">
+                <span class="track-item-name">FACE - Instagram</span>
+                <span class="track-item-tag">синхр.</span>
+              </button>
+              <button class="track-item" type="button" data-track="2">
+                <span class="track-item-name">OFFMi, LIL KRYSTALLL - Первый</span>
+                <span class="track-item-tag">синхр.</span>
+              </button>
+            </div>
+
+            <div class="demo-tweaks">
+              <div class="tweak-row">
+                <div class="tweak-label">
+                  <span>Прозрачность фона</span>
+                  <code id="demoOpacityVal">42%</code>
+                </div>
+                <input id="demoOpacity" type="range" min="0" max="90" value="42" aria-label="Прозрачность фона виджета" />
+              </div>
+
+              <div class="tweak-row">
+                <div class="tweak-label">
+                  <span>Размер текста</span>
+                  <code id="demoFontVal">24 px</code>
+                </div>
+                <input id="demoFont" type="range" min="16" max="34" value="24" aria-label="Размер шрифта виджета" />
+              </div>
+
+              <div class="tweak-row">
+                <div class="tweak-label">
+                  <span>Выравнивание</span>
+                </div>
+                <div class="segmented" role="group" aria-label="Выравнивание текста">
+                  <button type="button" class="seg-btn is-active" data-align="left">Слева</button>
+                  <button type="button" class="seg-btn" data-align="center">По центру</button>
+                  <button type="button" class="seg-btn" data-align="right">Справа</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (or below on mobile): Desktop Preview with Live Typing Widget -->
+          <div class="desktop-stage" aria-label="Предпросмотр виджета на рабочем столе">
+            <div class="desktop-wallpaper">
+              <div class="wallpaper-glow"></div>
+
+              <div id="liveWidget" class="widget-preview align-left">
+                <div id="widgetLyric" class="widget-lyric">...</div>
+                <div id="widgetMeta" class="widget-meta">kizaru - Марихуана</div>
+              </div>
+
+              <div class="desktop-taskbar" aria-hidden="true">
+                <div class="taskbar-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="taskbar-tray">
+                  <img src="app.png" alt="" width="14" height="14" />
+                  <span id="taskbarClock">14:20</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-caption">
+              <span>Предпросмотр на рабочем столе</span>
+              <span>Автоподстройка скорости печати включена</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Lyrics Spotify Widget · <a href="https://github.com/Whatox/" target="_blank" rel="noopener">Whatox</a></span>
+      <div class="footer-links">
+        <a href="https://github.com/Whatox/lyrics-spotify-widget/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/Whatox/lyrics-spotify-widget/issues" target="_blank" rel="noopener">Баги и идеи (Issues)</a>
+        <a href="https://github.com/Whatox/lyrics-spotify-widget" target="_blank" rel="noopener">Исходный код</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
