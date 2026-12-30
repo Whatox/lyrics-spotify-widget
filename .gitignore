@@ -7,3 +7,6 @@ publish/
 *.cache
 *.log
 *.zip
+web_server.py
+private/
+web_data/

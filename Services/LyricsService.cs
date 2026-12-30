@@ -94,6 +94,19 @@ public sealed partial class LyricsService
                 ct);
         }
 
+        var customHost = await RunWithTimeoutAsync(
+            token => TryCustomHostAsync(primaryArtist, cleanTitle, track.DurationMs, token),
+            4000,
+            ct);
+        if (customHost is not null && customHost.Lines.Count > 0)
+        {
+            if (customHost.IsSynced || plainFallback is null)
+            {
+                _cache[track.CacheKey] = customHost;
+                return customHost;
+            }
+        }
+
         if (plainFallback is not null && plainFallback.Lines.Count > 0)
         {
             _cache[track.CacheKey] = plainFallback;
@@ -510,6 +523,65 @@ public sealed partial class LyricsService
 
         var lines = LrcParser.BuildTimedFromPlain(plain, durationMs);
         return lines.Count > 0 ? new LyricsResult(lines, false, "Lyrics.ovh") : null;
+    }
+
+    private async Task<LyricsResult?> TryCustomHostAsync(string artist, string title, int durationMs, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            return null;
+        }
+
+        var encodedTitle = Uri.EscapeDataString(title);
+        var query = string.IsNullOrWhiteSpace(artist) ? string.Empty : $"?artist={Uri.EscapeDataString(artist)}";
+        var endpoints = new[]
+        {
+            $"https://lsw.legitplayer.club/api/text/{encodedTitle}{query}",
+            $"http://lsw.legitplayer.club:2772/api/text/{encodedTitle}{query}"
+        };
+
+        foreach (var url in endpoints)
+        {
+            try
+            {
+                using var res = await SendWithUaAsync(url, ct);
+                if (!res.IsSuccessStatusCode)
+                {
+                    if ((int)res.StatusCode == 404)
+                    {
+                        return null;
+                    }
+                    continue;
+                }
+
+                var json = await res.Content.ReadAsStringAsync(ct);
+                using var doc = JsonDocument.Parse(json);
+                if (!doc.RootElement.TryGetProperty("lrc", out var lrcEl))
+                {
+                    return null;
+                }
+
+                var lrc = lrcEl.GetString();
+                if (string.IsNullOrWhiteSpace(lrc))
+                {
+                    return null;
+                }
+
+                var syncedLines = LrcParser.ParseLrc(lrc);
+                if (syncedLines.Count > 0)
+                {
+                    return new LyricsResult(syncedLines, true, "lsw.legitplayer.club");
+                }
+
+                var plainLines = LrcParser.BuildTimedFromPlain(lrc, durationMs);
+                return plainLines.Count > 0 ? new LyricsResult(plainLines, false, "lsw.legitplayer.club") : null;
+            }
+            catch
+            {
+            }
+        }
+
+        return null;
     }
 
     private async Task<HttpResponseMessage> SendWithUaAsync(string url, CancellationToken ct)
