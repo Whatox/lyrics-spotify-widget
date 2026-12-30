@@ -19,3 +19,6 @@ dotnet build LyricsDesktopWidget.csproj -c Release
 ```
 
 Если нашли ошибку или есть идея [Issues](https://github.com/Whatox/lyrics-spotify-widget/issues).
+
+- Для некоторых песен нету тексов,
+- но их можно добавить на сайте [lsw.legitplayer.club](https://lsw.legitplayer.club/)
